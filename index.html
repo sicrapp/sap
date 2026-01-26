@@ -6,13 +6,13 @@
   <title>ระบบเบิกวัสดุ อุปกรณ์</title>
   <script src="/_sdk/element_sdk.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
   <style>
     body {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Kanit', sans-serif;
+      font-family: 'Mali', sans-serif;
       background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
       color: #2d3748;
     }
@@ -504,7 +504,7 @@
    </div>
    <div class="tabs"><button class="tab active" onclick="switchTab(0)">แบบฟอร์มขอเบิก</button> <button class="tab" onclick="switchTab(1)">ใบเบิกวัสดุ</button> <button class="tab" onclick="switchTab(2)">จัดการรายการวัสดุ</button>
    </div>
-   <div class="content"><!-- Tab 1: แบบฟอร์มขอเบิก -->
+   <div class="content"><!-- Tab 1: แบบฟอร์มใบเบิก -->
     <div class="tab-content active" id="tab-0">
      <h2 style="margin-top: 0; color: #2d3748;">แบบฟอร์มขอเบิกวัสดุ อุปกรณ์</h2>
      <form id="request-form">
@@ -547,7 +547,7 @@
       </table>
      </div>
      <div class="pagination" id="request-pagination"></div>
-    </div><!-- Tab 2: ��บเบิกวัสดุ -->
+    </div><!-- Tab 2: ใบเบิกวัสดุ -->
     <div class="tab-content" id="tab-1">
      <div class="form-grid" style="max-width: 600px;">
       <div class="form-group"><label>เดือน</label> <select id="report-month"></select>
@@ -570,7 +570,7 @@
     </div><!-- Tab 3: จัดการรายการวัสดุ -->
     <div class="tab-content" id="tab-2">
      <h2 style="margin-top: 0; color: #2d3748;">จัดการรายการวัสดุ อุปกรณ์</h2>
-     <div class="search-box"><input type="text" id="search-item" placeholder="��� ค้นหาด้วยรหัส SAP หรือชื่อรายการ...">
+     <div class="search-box"><input type="text" id="search-item" placeholder="ค้นหาด้วยรหัส SAP หรือชื่อรายการ...">
      </div><button class="btn btn-success" onclick="showAddItemModal()">+ เพิ่มวัสดุใหม่</button>
      <div class="table-container">
       <table id="master-table">
@@ -608,9 +608,9 @@
     const API_URL = 'https://script.google.com/macros/s/AKfycbza49kAC191CjsHejrC23DvA_XVLqhnDFfkKo8HdgkyuX3wo8tHb11zBOnxVUB6-24HmQ/exec';
     
     const defaultConfig = {
-      app_title: 'ระ���บเบิกวัสดุ อุปกรณ์',
+      app_title: 'ระบบเบิกวัสดุ อุปกรณ์',
       department_info: 'เวชศาสตร์ฟื้นฟูหัวใจ (94377-8)',
-      building_info: 'ตึก : ศรีสวางวาลย์ (เล���ก) ชั้น 1',
+      building_info: 'ตึก : ศรีสวางวาลย์ (เล็ก) ชั้น 1',
       requester_name: 'รองศาสตราจารย์แพทย์หญิง วิลาวัณย์ ถิรภัทรพงศ์',
       requester_code: '10009657',
       receiver_name: 'มณฑา โสธิ์ทอง',
@@ -663,7 +663,7 @@
       
       const months = [
         'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
-        'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวา���ม'
+        'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
       ];
       
       months.forEach((month, index) => {
@@ -735,12 +735,7 @@
           document.getElementById('system-type').value = data.system || '';
         } else {
           clearItemInfo();
-          Swal.fire({
-            icon: 'warning',
-            title: 'ไม่พบข้อมูล',
-            text: 'ไม่พบรหัส SAP นี้ในระบบ',
-            confirmButtonColor: '#667eea'
-          });
+          // ไม่แสดงข้อความเตือนอัตโนมัติ เพื่อให้ผู้ใช้สามารถกรอกต่อได้
         }
       } catch (error) {
         console.error('Error looking up SAP code:', error);
@@ -891,7 +886,7 @@
     async function deleteRequest(timestamp) {
       const result = await Swal.fire({
         title: 'ยืนยันการลบ',
-        text: 'คุณต้องการลบรายการนี้ใ��่หรือไม่?',
+        text: 'คุณต้องการลบรายการนี้ใช่หรือไม่?',
         icon: 'warning',
         showCancelButton: true,
         confirmButtonColor: '#f56565',
@@ -975,7 +970,7 @@
       
       const months = [
         'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
-        'กรกฎาคม', 'สิงหา��ม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
+        'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
       ];
       
       const showWarehouse = system !== 'PXP';
@@ -1009,7 +1004,7 @@
               <th style="width: 90px;">รหัส SAP</th>
               <th>รายการ</th>
               <th style="width: 60px;">จำนวน</th>
-              <th style="width: 70px;">หน่วยนับ</th>
+              <th style="width: 70px;">��น่วยนับ</th>
               ${showWarehouse ? '<th style="width: 80px;">รหัสคลัง</th>' : ''}
               <th style="width: 70px;">ระบบเบิก</th>
             </tr>
@@ -1057,7 +1052,7 @@
       if (!reportContent.innerHTML || reportContent.innerHTML.includes('ไม่พบข้อมูล')) {
         Swal.fire({
           icon: 'warning',
-          title: 'ไม่มีข้��มูล',
+          title: 'ไม่มีข้อมูล',
           text: 'กรุณาแสดงรายงานก่อนทำการ Export',
           confirmButtonColor: '#667eea'
         });
@@ -1153,7 +1148,7 @@
         doc.setFont('THSarabunNew', 'normal');
         doc.text(`ผู้มารับของ รหัส ${config.receiver_code || defaultConfig.receiver_code}`, 120, finalY + 44);
         
-        const filename = `ใบเบิกพ��สดุ_${months[month - 1]}_${parseInt(year) + 543}.pdf`;
+        const filename = `ใบเบิกพัสดุ_${months[month - 1]}_${parseInt(year) + 543}.pdf`;
         doc.save(filename);
         
         Swal.fire({
@@ -1180,7 +1175,7 @@
         Swal.fire({
           icon: 'warning',
           title: 'ไม่มีข้อมูล',
-          text: 'กรุณาแสดงร��ยงานก่อนทำการพิมพ์',
+          text: 'กรุณาแสดงรายงานก่อนทำการพิมพ์',
           confirmButtonColor: '#667eea'
         });
         return;
@@ -1232,7 +1227,7 @@
             <td colspan="7" class="empty-state">
               <div>
                 <p style="font-size: 16px; margin: 10px 0;">ไม่พบข้อมูล</p>
-                <p style="font-size: 14px;">ไม่พบวัสดุที่ค้นหา ลอง��ช้คำค้นหาอื่น</p>
+                <p style="font-size: 14px;">ไม่พบวัสดุที่ค้นหา ลองใช้คำค้นหาอื่น</p>
               </div>
             </td>
           </tr>
@@ -1276,7 +1271,7 @@
               <input id="swal-unit" class="swal2-input" style="width: 90%; margin: 0;" placeholder="หน่วยนับ">
             </div>
             <div style="margin-bottom: 15px;">
-              <label style="display: block; margin-bottom: 5px; font-weight: 600;">หม���ยเหตุ</label>
+              <label style="display: block; margin-bottom: 5px; font-weight: 600;">หมายเหตุ</label>
               <input id="swal-note" class="swal2-input" style="width: 90%; margin: 0;" placeholder="หมายเหตุ">
             </div>
             <div style="margin-bottom: 15px;">
@@ -1323,7 +1318,7 @@
           const system = document.getElementById('swal-system').value;
           
           if (!sapCode || !itemName || !unit || !warehouse || !system) {
-            Swal.showValidationMessage('กรุณากรอกข้อมูลที่มีเครื่องหมาย * ให้ครบถ้วน');
+            Swal.showValidationMessage('กรุณากรอกข้อมูลที่เครื่องหมาย * ให้ครบถ้วน');
             return false;
           }
           
@@ -1391,7 +1386,7 @@
               <input id="swal-note" class="swal2-input" style="width: 90%; margin: 0;" value="${item.note || ''}">
             </div>
             <div style="margin-bottom: 15px;">
-              <label style="display: block; margin-bottom: 5px; font-weight: 600;">รหัส���ลัง *</label>
+              <label style="display: block; margin-bottom: 5px; font-weight: 600;">รหัสคลัง *</label>
               <input id="swal-warehouse" class="swal2-input" style="width: 90%; margin: 0;" value="${item.warehouse}">
             </div>
             <div style="margin-bottom: 15px;">
@@ -1489,7 +1484,7 @@
             await Swal.fire({
               icon: 'success',
               title: 'ลบสำเร็จ',
-              text: 'ลบวัสดุเรียบร้อยแล้���',
+              text: 'ลบวัสดุเรียบร้อยแล้ว',
               confirmButtonColor: '#667eea'
             });
             
@@ -1553,5 +1548,5 @@
       return `${day}/${month}/${year}`;
     }
   </script>
- <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c3e4deff6a5e878',t:'MTc2OTQxMjYyMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c3e64ad55a675d8',t:'MTc2OTQxMzU1Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
