@@ -547,7 +547,7 @@
       </table>
      </div>
      <div class="pagination" id="request-pagination"></div>
-    </div><!-- Tab 2: ใบเบิกวัสดุ -->
+    </div><!-- Tab 2: ��บเบิกวัสดุ -->
     <div class="tab-content" id="tab-1">
      <div class="form-grid" style="max-width: 600px;">
       <div class="form-group"><label>เดือน</label> <select id="report-month"></select>
@@ -570,7 +570,7 @@
     </div><!-- Tab 3: จัดการรายการวัสดุ -->
     <div class="tab-content" id="tab-2">
      <h2 style="margin-top: 0; color: #2d3748;">จัดการรายการวัสดุ อุปกรณ์</h2>
-     <div class="search-box"><input type="text" id="search-item" placeholder="ค้นหาด้วยรหัส SAP หรือชื่อรายการ...">
+     <div class="search-box"><input type="text" id="search-item" placeholder="��� ค้นหาด้วยรหัส SAP หรือชื่อรายการ...">
      </div><button class="btn btn-success" onclick="showAddItemModal()">+ เพิ่มวัสดุใหม่</button>
      <div class="table-container">
       <table id="master-table">
@@ -608,9 +608,9 @@
     const API_URL = 'https://script.google.com/macros/s/AKfycbza49kAC191CjsHejrC23DvA_XVLqhnDFfkKo8HdgkyuX3wo8tHb11zBOnxVUB6-24HmQ/exec';
     
     const defaultConfig = {
-      app_title: 'ระบบเบิกวัสดุ อุปกรณ์',
+      app_title: 'ระ���บเบิกวัสดุ อุปกรณ์',
       department_info: 'เวชศาสตร์ฟื้นฟูหัวใจ (94377-8)',
-      building_info: 'ตึก : ศรีสวางวาลย์ (เล็ก) ชั้น 1',
+      building_info: 'ตึก : ศรีสวางวาลย์ (เล���ก) ชั้น 1',
       requester_name: 'รองศาสตราจารย์แพทย์หญิง วิลาวัณย์ ถิรภัทรพงศ์',
       requester_code: '10009657',
       receiver_name: 'มณฑา โสธิ์ทอง',
@@ -663,7 +663,7 @@
       
       const months = [
         'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
-        'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
+        'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวา���ม'
       ];
       
       months.forEach((month, index) => {
@@ -891,7 +891,7 @@
     async function deleteRequest(timestamp) {
       const result = await Swal.fire({
         title: 'ยืนยันการลบ',
-        text: 'คุณต้องการลบรายการนี้ใช่หรือไม่?',
+        text: 'คุณต้องการลบรายการนี้ใ��่หรือไม่?',
         icon: 'warning',
         showCancelButton: true,
         confirmButtonColor: '#f56565',
@@ -975,7 +975,7 @@
       
       const months = [
         'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
-        'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
+        'กรกฎาคม', 'สิงหา��ม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
       ];
       
       const showWarehouse = system !== 'PXP';
@@ -1057,7 +1057,7 @@
       if (!reportContent.innerHTML || reportContent.innerHTML.includes('ไม่พบข้อมูล')) {
         Swal.fire({
           icon: 'warning',
-          title: 'ไม่มีข้อมูล',
+          title: 'ไม่มีข้��มูล',
           text: 'กรุณาแสดงรายงานก่อนทำการ Export',
           confirmButtonColor: '#667eea'
         });
@@ -1153,7 +1153,7 @@
         doc.setFont('THSarabunNew', 'normal');
         doc.text(`ผู้มารับของ รหัส ${config.receiver_code || defaultConfig.receiver_code}`, 120, finalY + 44);
         
-        const filename = `ใบเบิกพัสดุ_${months[month - 1]}_${parseInt(year) + 543}.pdf`;
+        const filename = `ใบเบิกพ��สดุ_${months[month - 1]}_${parseInt(year) + 543}.pdf`;
         doc.save(filename);
         
         Swal.fire({
@@ -1180,7 +1180,7 @@
         Swal.fire({
           icon: 'warning',
           title: 'ไม่มีข้อมูล',
-          text: 'กรุณาแสดงรายงานก่อนทำการพิมพ์',
+          text: 'กรุณาแสดงร��ยงานก่อนทำการพิมพ์',
           confirmButtonColor: '#667eea'
         });
         return;
@@ -1232,7 +1232,7 @@
             <td colspan="7" class="empty-state">
               <div>
                 <p style="font-size: 16px; margin: 10px 0;">ไม่พบข้อมูล</p>
-                <p style="font-size: 14px;">ไม่พบวัสดุที่ค้นหา ลองใช้คำค้นหาอื่น</p>
+                <p style="font-size: 14px;">ไม่พบวัสดุที่ค้นหา ลอง��ช้คำค้นหาอื่น</p>
               </div>
             </td>
           </tr>
@@ -1276,7 +1276,7 @@
               <input id="swal-unit" class="swal2-input" style="width: 90%; margin: 0;" placeholder="หน่วยนับ">
             </div>
             <div style="margin-bottom: 15px;">
-              <label style="display: block; margin-bottom: 5px; font-weight: 600;">หมายเหตุ</label>
+              <label style="display: block; margin-bottom: 5px; font-weight: 600;">หม���ยเหตุ</label>
               <input id="swal-note" class="swal2-input" style="width: 90%; margin: 0;" placeholder="หมายเหตุ">
             </div>
             <div style="margin-bottom: 15px;">
@@ -1391,7 +1391,7 @@
               <input id="swal-note" class="swal2-input" style="width: 90%; margin: 0;" value="${item.note || ''}">
             </div>
             <div style="margin-bottom: 15px;">
-              <label style="display: block; margin-bottom: 5px; font-weight: 600;">รหัสคลัง *</label>
+              <label style="display: block; margin-bottom: 5px; font-weight: 600;">รหัส���ลัง *</label>
               <input id="swal-warehouse" class="swal2-input" style="width: 90%; margin: 0;" value="${item.warehouse}">
             </div>
             <div style="margin-bottom: 15px;">
@@ -1489,7 +1489,7 @@
             await Swal.fire({
               icon: 'success',
               title: 'ลบสำเร็จ',
-              text: 'ลบวัสดุเรียบร้อยแล้ว',
+              text: 'ลบวัสดุเรียบร้อยแล้���',
               confirmButtonColor: '#667eea'
             });
             
@@ -1553,6 +1553,5 @@
       return `${day}/${month}/${year}`;
     }
   </script>
- <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b727f6e07a399a6',t:'MTc2NzI3NTU1My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c3e4deff6a5e878',t:'MTc2OTQxMjYyMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
-
